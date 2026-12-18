@@ -5,7 +5,7 @@
     "en": "Write a letter to your future self — open it only when the day comes."
   },
   "author": { "name": "suibing06", "url": "https://github.com/suibing06" },
-  "version": "1.0.0",
+  "version": "1.0.1",
   "api": "1.2",
   "categories": ["tool"],
   "icon": "icon.svg",

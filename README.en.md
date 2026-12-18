@@ -18,7 +18,7 @@ All four are real NextTodo screens. The English UI translates labels only; the l
 
 - **Write**: a name, the body and an opening date are all it takes. Date shortcuts: "In a year", "Gaokao day" (June 7 of this year, or next year once past) and "Custom". You can add a note about your mood, the weather and your city. Defaults to "In a year".
 - **Seal by hand**: tap "Seal", confirm once, watch the wax animation, and the letter is saved. Until the day comes, the body stays hidden behind the cover.
-- **Sealed list**: a timeline sorted by opening day, one wax seal per letter, with the nearest countdown at the top. On the day, an item reads "Ready to open".
+- **Sealed list**: a timeline sorted by opening day, one wax seal per letter, with the nearest countdown shown first. On the day, an item reads "Ready to open".
 - **Open by hand**: tap "Open", the wax cracks and the letter unfolds, and only then does the body appear. The opening time is saved to the archive. A past date is immediately openable.
 - **Opened archive**: every opened letter with its written and opened dates and the full body. "Export as text" copies them all.
 - **Card at the top of Next**: a read-only "Next letter · N days to go", following the theme. The platform has no API to open a plugin page from a panel, so the card is not tappable.
