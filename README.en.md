@@ -1,36 +1,52 @@
-# NextTodo plugin template
+# Time Capsule
 
 [简体中文](README.md)
 
-A start for writing [NextTodo](https://github.com/JunieXD/NextTodo) plugins with TypeScript and Vite. It is a plugin itself, "Due today": a page listing the tasks due today or overdue.
+Write a letter to your future self — open it only when the day comes. Write it in three steps, seal it by hand, and stay hidden until the day arrives; then open it by hand to unfold the letter. It is a small ritual, not a task reminder or a calendar.
 
-`README.md` and `README.en.md` go into the plugin's package and show in NextTodo's install dialog and the plugin's details, in the interface's language. Once your plugin is written, put its introduction there: only the first 4 lines show at first, so start with what it does (the title it starts with and the links to other languages don't show), and leave notes for developers to the end. The full guide is [Write a plugin](https://juniexd.github.io/NextTodo/en/guide/plugins) on the website.
+| Write a letter | Sealed letters |
+| :---: | :---: |
+| ![The write page: a paper card with date shortcuts](screenshots/01-write.jpg) | ![The sealed list: timeline, wax seals and countdowns](screenshots/02-sealed.jpg) |
 
-## Getting started
+| Opening animation, mid-frame | Card at the top of Next |
+| :---: | :---: |
+| ![Opening: the wax crack and the letter unfolds](screenshots/03-opening.jpg) | ![The nearest capsule countdown card at the top of Next](screenshots/04-panel.jpg) |
 
-You need Node.js 22.12 or later.
+All four are real NextTodo screens. The English UI translates labels only; the letters keep exactly what you wrote.
 
-1. On GitHub, click "Use this template" to make your own repository, and clone it.
-2. Edit `plugin.json`: the name, description, author, categories, permissions and pages. VS Code suggests and checks its fields.
-3. `npm install`, then `npm run build`, which makes `dist/plugin.zip`.
-4. In NextTodo, pick it in Settings → Plugins → Add plugin → Install from file to see it.
-5. To see your changes as you write: `npm run dev`, then turn on Developer mode in Settings → Plugins on the web or in the desktop app; it reloads a few seconds after you change the code. After changing `plugin.json`, build and install from the file again; on a phone, do that after every change.
+## Features
 
-The page is `index.html` and `src/`. Build the interface with the components NextTodo puts in the page (`<nt-button>`, `<nt-row>`, `<nt-task>` and others) and the theme variables starting with `--nt-`: it then follows NextTodo's theme, light or dark and text size.
+- **Write**: a name, the body and an opening date are all it takes. Date shortcuts: "In a year", "Gaokao day" (June 7 of this year, or next year once past) and "Custom". You can add a note about your mood, the weather and your city. Defaults to "In a year".
+- **Seal by hand**: tap "Seal", confirm once, watch the wax animation, and the letter is saved. Until the day comes, the body stays hidden behind the cover.
+- **Sealed list**: a timeline sorted by opening day, one wax seal per letter, with the nearest countdown at the top. On the day, an item reads "Ready to open".
+- **Open by hand**: tap "Open", the wax cracks and the letter unfolds, and only then does the body appear. The opening time is saved to the archive. A past date is immediately openable.
+- **Opened archive**: every opened letter with its written and opened dates and the full body. "Export as text" copies them all.
+- **Card at the top of Next**: a read-only "Next letter · N days to go", following the theme. The platform has no API to open a plugin page from a panel, so the card is not tappable.
+- **Reminder (optional, off by default)**: on the day — or one day early — "You have a letter from the past". Notifications are limited: unavailable on the web, at most 20 per device, and only within 30 days. The background checks daily and cancels the notification once opened; even without a notification, a due letter is always openable from the plugin.
+- **Privacy lock (optional, P1)**: a four-digit PIN before opening. The copy says clearly: **this only keeps people nearby from peeking. It is not encryption and does not secure the data**.
+- **First-run guide**: three sentences explain "write → seal → open". No setup is needed for the full flow.
 
-## Releasing
+## Data and permissions
 
-The repository needs to be public for others to install from GitHub.
+- Only `notify` is requested, for due-day reminders. No `read`, `write` or `network`; no network requests, no AI calls, and no reading of your tasks.
+- Letters live in the plugin's own `nt.storage`, one key each, synced with your account: opening on device A shows as opened on device B. Due dates use the device's local date, with no server calibration.
+- Settings and the onboarding flag each take one key. No tasks or folders are written.
 
-1. Change `version` in `plugin.json` and commit; keep `package-lock.json` and commit it too, as releasing installs from it.
-2. Tag and push; the tag's message is what's new: `git tag -a v1.0.1 -m "Fixed …"`, `git push origin v1.0.1`.
-3. GitHub Actions checks it and makes a Release with `plugin.zip`. Anyone can then install it by pasting the repository's address in Add plugin, and it updates itself daily.
-4. To be on the community list, before tagging update to the newest check tool with `npm i -D @nexttodo/plugin@latest` (the list checks with the newest, and its rules grow), publish once `npm run check -- --strict` has nothing to say, then open a PR to [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins).
+## Development
 
-## Commands
+```sh
+npm install
+npm test                         # dates, countdowns, sorting, notifications, PIN and export
+npm run build                    # type-check and pack dist/plugin.zip
+npm run check -- --strict        # install check and development rules
+npm run dev                      # with NextTodo's developer mode, http://127.0.0.1:5174
+```
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Builds again whenever a file changes, for NextTodo's developer mode at `http://127.0.0.1:5174` |
-| `npm run build` | Checks the types and makes `dist/plugin.zip` |
-| `npm run check` | Checks the package; with `-- --strict` it also fails on what goes against the rules for plugins, as the community list checks |
+Install `dist/plugin.zip` from Settings → Plugins → Add plugin → Install from file. Rebuild and reinstall after changing `plugin.json`.
+
+## Publishing
+
+1. `npm i -D @nexttodo/plugin@latest`, `npm run build`, `npm run check -- --strict`.
+2. Self-check: `npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check suibing06/nexttodo-time-capsule`.
+3. Bump `version` in `plugin.json`, commit and push, tag `v1.0.0` and push it; GitHub Actions publishes the Release with `plugin.zip`.
+4. Open a PR to the community list changing only `plugins.json`, with the self-check entry at the top and today's `added` date.

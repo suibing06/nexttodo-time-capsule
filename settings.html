@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  </head>
+  <body>
+    <main>
+      <h2 id="settings-title"></h2>
+      <div class="rows">
+        <nt-row>
+          <span id="lock-label"></span>
+          <span id="lock-sub" slot="sub"></span>
+          <nt-switch id="lock" slot="end"></nt-switch>
+        </nt-row>
+      </div>
+      <div id="pin-field" class="field" hidden>
+        <label id="pin-label" class="field-label"></label>
+        <input id="pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" />
+        <p id="pin-hint" class="hint"></p>
+      </div>
+      <div class="rows">
+        <nt-row>
+          <span id="notify-label"></span>
+          <span id="notify-sub" slot="sub"></span>
+          <nt-switch id="notify" slot="end"></nt-switch>
+        </nt-row>
+        <nt-row>
+          <span id="early-label"></span>
+          <span id="early-sub" slot="sub"></span>
+          <nt-switch id="early" slot="end"></nt-switch>
+        </nt-row>
+      </div>
+      <p id="notify-note" class="hint"></p>
+      <div class="actions">
+        <nt-button id="save" variant="tonal"></nt-button>
+      </div>
+    </main>
+    <script type="module" src="./src/settings.ts"></script>
+  </body>
+</html>

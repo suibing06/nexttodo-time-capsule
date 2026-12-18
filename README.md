@@ -1,36 +1,52 @@
-# NextTodo 插件模板
+# 时间胶囊
 
 [English](README.en.md)
 
-用 TypeScript 和 Vite 写 [NextTodo](https://github.com/JunieXD/NextTodo) 插件的起点。它本身就是一个插件“今天截止”：一页列出今天截止和已经过期的事项。
+写一封给未来的信，到了那天才拆开。三步写完、亲手封上，封存期间正文不可见；到期后再亲手拆开，信才展开。它是一份仪式感，不是待办提醒或日程管理。
 
-`README.md` 和 `README.en.md` 会打进插件包，按界面语言显示在 NextTodo 安装插件的确认框和插件详情里。写好插件后换成插件自己的介绍：一开始只显示前 4 行，开头先写清它做什么（开头的一级标题和其他语言的链接不显示），开发说明放后面。完整的开发文档见官网[开发插件](https://juniexd.github.io/NextTodo/guide/plugins)。
+| 写一封 | 封存列表 |
+| :---: | :---: |
+| ![写胶囊页面：信纸卡片与日期快捷选项](screenshots/01-write.jpg) | ![封存列表：时间轴、火漆印章与倒计时](screenshots/02-sealed.jpg) |
 
-## 开始
+| 开封动画中间帧 | 「接下来」顶部卡片 |
+| :---: | :---: |
+| ![开封动画：封蜡裂开、信纸展开](screenshots/03-opening.jpg) | ![接下来顶部的最近一封倒计时卡片](screenshots/04-panel.jpg) |
 
-须安装 Node.js 22.12 或更新的版本。
+四张都是真实 NextTodo 界面；英文界面只翻译标签，信件内容保持你写下的原文。
 
-1. 在 GitHub 上点 “Use this template” 建自己的仓库，克隆下来。
-2. 改 `plugin.json`：名字、介绍、作者、分类、权限和页面。在 VS Code 里打开时有字段的提示和校验。
-3. `npm install`，再 `npm run build`，打出 `dist/plugin.zip`。
-4. 在 NextTodo 的“设置 → 插件 → 添加插件 → 从文件安装”里选它，就能看到效果。
-5. 边写边看：`npm run dev`，再在网页版或桌面 App 的“设置 → 插件”里打开“开发者模式”，改了代码几秒内就重新加载。`plugin.json` 改了要重新打包、从文件安装；手机上也是每次重新打包、从文件安装。
+## 功能
 
-页面在 `index.html` 和 `src/` 里。界面用 NextTodo 放进页面的组件（`<nt-button>`、`<nt-row>`、`<nt-task>` 等）和 `--nt-` 开头的主题变量，跟着 NextTodo 的主题、深浅色和字号变。
+- **写一封**：填名字、正文、开封日期即可。日期有「一年后」「高考那天」（当年 6 月 7 日，已过则取次年）和「自定义」三个快捷选项；还可附一句此刻的心情、天气、城市。默认「一年后」。
+- **亲手封上**：写完点「封上」，再确认一次，会播放封蜡动画并保存。封存期间正文不显示，只显示封面、开封日期和倒计时。
+- **封存列表**：按开封日期排成时间轴，每封信一枚火漆印章；顶部显示最近一封的倒计时。到期后条目标为「可以拆开了」。
+- **亲手拆开**：到期后点「拆开」，封蜡裂开、信纸展开，正文才会出现；拆开时间写入归档。填写过去的日期会立即变为可拆。
+- **已拆开归档**：列出所有拆开过的信，显示写信日期与拆开日期，正文完整保留。可一键「导出为文本」复制全部内容。
+- **「接下来」卡片**：只读显示「最近一封 · 还有 X 天」，跟随深浅色主题；平台没有从面板打开插件页的接口，因此卡片不提供点击。
+- **通知（可选，默认关）**：到期当天（或提前一天）提醒「你有一封来自过去的信」。通知受平台限制：网页端不可用，同机最多 20 条、最早 30 天内。后台每天检查，开封后自动取消对应通知；即使没收到通知，到期后打开插件依然能拆。
+- **隐私锁（可选，P1）**：设置里可开启四位数字锁，拆信前需要输入。文案明确写明：**这只是防身边人偷看，不是加密，不保证数据安全**。
+- **首次引导**：第一次打开有三句话说明「写 → 封 → 拆」，不设任何配置就能走完整流程。
+
+## 数据与权限
+
+- 只申请 `notify` 权限用于到期通知，不申请 `read` / `write` / `network`；不联网、不调用 AI、不读取用户事项。
+- 信件只存在插件自己的 `nt.storage`（每封一个键，随账号跨设备同步）；A 设备拆开后，B 设备也显示已开封。开封状态以本机日期判断，不做服务端校准。
+- 设置与首次引导标记也各占一个键；不写任何事项或文件夹。
+
+## 本地验证与开发
+
+```sh
+npm install
+npm test                         # 日期、倒计时、排序、通知、隐私锁与导出
+npm run build                    # 类型检查并打出 dist/plugin.zip
+npm run check -- --strict        # 安装检查 + 开发规范检查
+npm run dev                      # 配合 NextTodo 开发者模式，http://127.0.0.1:5174
+```
+
+从「设置 → 插件 → 添加插件 → 从文件安装」选 `dist/plugin.zip` 试用；改 `plugin.json` 后需重新构建并安装。
 
 ## 发布
 
-仓库须公开，其他人才能从 GitHub 安装。
-
-1. 改 `plugin.json` 的 `version`，提交；`package-lock.json` 保留并一起提交，发布时按它安装依赖。
-2. 打标签并推送，标签的说明就是更新说明：`git tag -a v1.0.1 -m "修好了……"`，`git push origin v1.0.1`。
-3. GitHub Actions 检查后发 Release，附上 `plugin.zip`。别人在“添加插件”里贴仓库地址就能安装，之后每天自动更新。
-4. 想进社区列表，打标签前先用 `npm i -D @nexttodo/plugin@latest` 升到最新的检查工具（社区列表用最新的查，规则会增加），`npm run check -- --strict` 没有提示再发布，然后给 [nexttodo-plugins](https://github.com/JunieXD/nexttodo-plugins) 提 PR。
-
-## 命令
-
-| 命令 | 做什么 |
-|---|---|
-| `npm run dev` | 改了文件就重新打包，在 `http://127.0.0.1:5174` 给 NextTodo 的开发者模式用 |
-| `npm run build` | 检查类型，打出 `dist/plugin.zip` |
-| `npm run check` | 检查插件包；加上 `-- --strict` 时不合开发规范也算不过，社区列表就这样查 |
+1. `npm i -D @nexttodo/plugin@latest`，`npm run build`，`npm run check -- --strict`。
+2. 自查：`npx --yes --allow-git=root github:JunieXD/nexttodo-plugins check suibing06/nexttodo-time-capsule`。
+3. 改 `plugin.json` 版本，提交推送；`git tag -a v1.0.0 -m "首个版本：写信、封存、开封、归档"` 并推送 tag，GitHub Actions 自动发 Release 并附 `plugin.zip`。
+4. 向社区列表提 PR，只改 `plugins.json`，把自查给出的条目加到最前面，`added` 填当天日期。

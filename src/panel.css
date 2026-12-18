@@ -1,0 +1,7 @@
+#panel { width: 100%; }
+.capsule-panel { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: var(--nt-radius-small); background: var(--nt-surface-container); color: var(--nt-text); font-size: 14px; line-height: 1.45; }
+.capsule-panel .wax { width: 26px; height: 26px; font-size: 11px; }
+.capsule-panel .label { color: var(--nt-text-variant); font-size: 12.5px; flex: none; }
+.capsule-panel .title { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
+.capsule-panel .count { flex: none; color: var(--nt-primary); font-size: 13px; }
+.capsule-panel.empty { color: var(--nt-text-variant); }
