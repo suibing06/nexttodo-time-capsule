@@ -1,7 +1,147 @@
+/* The «Next» panel capsule card. All colours derive from theme variables so any theme fits. */
 #panel { width: 100%; }
-.capsule-panel { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 12px; border-radius: var(--nt-radius-small); background: var(--nt-surface-container); color: var(--nt-text); font-size: 14px; line-height: 1.45; }
-.capsule-panel .wax { width: 26px; height: 26px; font-size: 11px; }
-.capsule-panel .label { color: var(--nt-text-variant); font-size: 12.5px; flex: none; }
-.capsule-panel .title { font-weight: 550; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1; }
-.capsule-panel .count { flex: none; color: var(--nt-primary); font-size: 13px; }
-.capsule-panel.empty { color: var(--nt-text-variant); }
+
+.capsule-panel {
+  --accent: var(--nt-primary);
+  --accent-soft: color-mix(in srgb, var(--nt-primary) 12%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-primary) 38%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-primary) 14%, transparent);
+  --on-accent: var(--nt-group);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  min-height: 58px;
+  padding: 10px 14px;
+  border-radius: var(--nt-radius);
+  background: linear-gradient(100deg, var(--nt-group), color-mix(in srgb, var(--nt-primary) 5%, var(--nt-group)));
+  border: 1px solid var(--accent-border);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--nt-primary) 9%, transparent);
+  color: var(--nt-text);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+/* left colour rail + soft glow, like a sealed plaque */
+.capsule-panel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--accent);
+}
+.capsule-panel::after {
+  content: "";
+  position: absolute;
+  right: -28px;
+  top: -36px;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  background: var(--glow);
+  pointer-events: none;
+}
+.capsule-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* wax seal */
+.capsule-panel .seal {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: inset 0 0 0 2px var(--nt-group), inset 0 0 0 3px var(--accent-soft);
+  position: relative;
+}
+.capsule-panel .seal svg {
+  width: 20px;
+  height: 20px;
+}
+.capsule-panel .seal::after {
+  content: "";
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed var(--on-accent);
+  border-radius: 50%;
+  opacity: 0.5;
+}
+
+.capsule-panel .body {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.capsule-panel .label {
+  color: var(--nt-text-variant);
+  font-size: 11px;
+  font-weight: 500;
+}
+.capsule-panel .title {
+  font-weight: 600;
+  font-size: 13.5px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.capsule-panel .count {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 20px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  white-space: nowrap;
+}
+.capsule-panel .count svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* sealed: amber wax, waiting. Ready: green, openable. Empty: quiet grey. */
+.capsule-panel.sealed {
+  --accent: var(--nt-warn);
+  --accent-soft: color-mix(in srgb, var(--nt-warn) 13%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-warn) 42%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-warn) 16%, transparent);
+}
+.capsule-panel.ready {
+  --accent: var(--nt-primary);
+  --accent-soft: color-mix(in srgb, var(--nt-primary) 14%, var(--nt-group));
+  --accent-border: color-mix(in srgb, var(--nt-primary) 46%, var(--nt-group));
+  --glow: color-mix(in srgb, var(--nt-primary) 20%, transparent);
+}
+.capsule-panel.empty {
+  --accent: var(--nt-outline);
+  --accent-soft: var(--nt-surface-container);
+  --accent-border: var(--nt-outline-variant);
+  --glow: transparent;
+  color: var(--nt-text-variant);
+}
+.capsule-panel.empty .seal {
+  background: var(--nt-surface-container);
+  color: var(--nt-text-variant);
+  box-shadow: none;
+}
+.capsule-panel.empty .seal::after {
+  display: none;
+}
